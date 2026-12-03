@@ -12,6 +12,7 @@ type FeaturedProject = {
   href: string;
   imageSrc?: string;
   imageAlt?: string;
+  imagePosition?: string;
 };
 
 type MoreProject = {
@@ -54,8 +55,8 @@ const featured: FeaturedProject[] = [
     tags: ["TypeScript", "Python", "Next.js", "Supabase", "Optimization"],
     linkLabel: "See how matching works",
     href: "https://p-ickup.com/",
-    imageSrc: "/about/p-ickupDashboard.jpg",
-    imageAlt: "P-ickup dashboard",
+    imageSrc: "/about/Pickup.jpg",
+    imageAlt: "The P-ickup team at Pomona College",
   },
   {
     title: "Robot Learning in Simulation",
@@ -89,6 +90,7 @@ const featured: FeaturedProject[] = [
     linkLabel: "Try it live",
     href: "/strum",
     imageSrc: "/projects/strum-coach.png",
+    imagePosition: "28% center",
     imageAlt: "Strum Coach strumming practice screen with the arrow guide",
   },
 ];
@@ -125,17 +127,6 @@ const moreProjects: MoreProject[] = [
   },
 ];
 
-const cardBase =
-  "rounded-xl bg-gray-400/20 backdrop-blur-md border border-gray-300/20 shadow-[0_2px_8px_rgba(0,0,0,0.1),0_0_4px_rgba(255,255,255,0.05)] transition-all duration-300";
-
-function Tag({ children }: { children: React.ReactNode }) {
-  return (
-    <span className="text-xs rounded-full border border-gray-300/20 bg-white/5 px-2.5 py-1 text-zinc-300">
-      {children}
-    </span>
-  );
-}
-
 function ProjectLink({ href, label }: { href: string; label: string }) {
   const external = href.startsWith("http");
   return (
@@ -157,48 +148,60 @@ export default function Projects() {
   return (
     <div className="w-full space-y-6">
       {/* Featured projects */}
-      <div className="space-y-6">
-        {featured.map((project) => (
+      <div className="divide-y divide-white/10">
+        {featured.map((project, idx) => (
           <article
             key={project.title}
-            className={`${cardBase} overflow-hidden hover:bg-gray-400/25 hover:border-gray-300/30 flex flex-col md:flex-row`}
+            className="group grid grid-cols-1 md:grid-cols-[minmax(0,300px)_1fr] md:items-center gap-6 md:gap-12 py-12 first:pt-4"
           >
-            {project.imageSrc ? (
-              <div className="relative w-full h-48 md:h-auto md:w-56 lg:w-64 shrink-0 bg-zinc-800/40">
+            <a
+              href={project.href}
+              target={project.href.startsWith("http") ? "_blank" : undefined}
+              rel={project.href.startsWith("http") ? "noopener noreferrer" : undefined}
+              className="relative block aspect-[4/3] md:aspect-[4/5] overflow-hidden rounded-lg border border-white/10 bg-zinc-900"
+              aria-label={`${project.title}: ${project.linkLabel}`}
+            >
+              {project.imageSrc && (
                 <Image
                   src={project.imageSrc}
                   alt={project.imageAlt ?? project.title}
                   fill
-                  className="object-cover"
-                  sizes="(max-width: 768px) 100vw, 256px"
+                  style={{ objectPosition: project.imagePosition ?? "center" }}
+                  className="object-cover transition-transform duration-300 ease-out motion-safe:group-hover:scale-[1.02]"
+                  sizes="(max-width: 768px) 100vw, 300px"
                 />
-              </div>
-            ) : (
-              <div className="relative w-full h-32 md:h-auto md:w-56 lg:w-64 shrink-0 bg-gradient-to-br from-[#5a0d0d] via-[#320000] to-black flex items-center justify-center">
-                <span className="text-4xl" aria-hidden="true">🤖</span>
-              </div>
-            )}
+              )}
+            </a>
 
-            <div className="flex-1 p-6 space-y-3">
-              <div>
-                <h3 className="text-2xl font-semibold text-foreground">{project.title}</h3>
-                <p className="text-zinc-200 font-medium">{project.tagline}</p>
+            <div className="min-w-0">
+              <div className="flex items-baseline gap-3 -mt-1">
+                <span className="text-sm tabular-nums text-zinc-500">{String(idx + 1).padStart(2, "0")}</span>
+                <h3 className="text-[28px] leading-none font-semibold text-foreground">{project.title}</h3>
               </div>
-              <p className="text-zinc-300 leading-relaxed text-sm">{project.description}</p>
-              <ul className="space-y-1.5">
+              <p className="mt-3 text-lg text-zinc-50 font-medium leading-snug">{project.tagline}</p>
+              <p className="mt-3 text-[15px] text-zinc-300 leading-7 max-w-prose">{project.description}</p>
+
+              <h4 className="mt-6 mb-2.5 text-xs font-semibold uppercase tracking-[0.12em] !text-zinc-400">Highlights</h4>
+              <ul className="space-y-2">
                 {project.proofPoints.map((point, i) => (
-                  <li key={i} className="flex gap-2 text-sm text-zinc-300 leading-snug">
-                    <span className="text-[#ff753e] mt-0.5 shrink-0" aria-hidden="true">→</span>
+                  <li key={i} className="flex gap-3 text-[15px] text-zinc-100 leading-6">
+                    <span className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#ff753e]" aria-hidden="true" />
                     <span>{point}</span>
                   </li>
                 ))}
               </ul>
-              <div className="flex flex-wrap gap-2 pt-1">
+
+              <ul className="mt-6 flex flex-wrap gap-2" aria-label="Built with">
                 {project.tags.map((tag) => (
-                  <Tag key={tag}>{tag}</Tag>
+                  <li
+                    key={tag}
+                    className="rounded-md border border-white/15 bg-white/[0.06] px-2.5 py-1 text-xs font-medium text-zinc-200"
+                  >
+                    {tag}
+                  </li>
                 ))}
-              </div>
-              <div className="pt-1">
+              </ul>
+              <div className="mt-5">
                 <ProjectLink href={project.href} label={project.linkLabel} />
               </div>
             </div>
@@ -207,7 +210,7 @@ export default function Projects() {
       </div>
 
       {/* More projects */}
-      <div className="pt-6">
+      <div className="pt-8 border-t border-white/10">
         <h3 className="!text-zinc-400 text-sm font-medium uppercase tracking-[0.14em] mb-4">More projects</h3>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-7">
           {moreProjects.map((project) => (

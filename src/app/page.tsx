@@ -6,6 +6,7 @@ import Projects from "./components/projects";
 import Publications from "./components/publications";
 import Timeline from "./components/timeline";
 import TableOfContents from "./components/TableOfContents";
+import EmailButton from "./components/emailButton";
 
 const glassCard =
   "rounded-xl bg-gray-400/20 backdrop-blur-md border border-gray-300/20 shadow-[0_2px_8px_rgba(0,0,0,0.1),0_0_4px_rgba(255,255,255,0.05)] transition-all";
@@ -15,7 +16,7 @@ const atAGlance = [
   { label: "Education", value: "B.A. in Computer Science & Mathematics, Pomona College '26" },
   { label: "Research", value: "Assistive technology, robotics, and human-computer interaction" },
   { label: "Recognition", value: "3rd Place, ACM Student Research Competition at Tapia 2025" },
-  { label: "Community", value: "Co-builder of P-ickup" },
+  { label: "Founder", value: "Cofounder of P-ickup" },
 ];
 
 const experience = [
@@ -24,9 +25,9 @@ const experience = [
     role: "AI Native Software Engineer",
     meta: "August 2026 to Present · Austin, TX",
     bullets: [
-      "Build AI agents and multi-step agentic workflows, applying tool use, reasoning, planning, prompt design, and workflow automation.",
-      "Apply Python, TypeScript, LLMs, and AI-assisted development tools to software engineering and automation-focused technical work.",
-      "Completed Udacity training in Building Agents, Agentic Workflows, and Prompting for LLM Reasoning and Planning.",
+      "Build agent harnesses in Python and TypeScript that connect Claude models to tools, context, and external systems through Model Context Protocol (MCP).",
+      "Co-built a prototype e-commerce extension where an orchestrator agent routed a shopper's tasks to specialized subagents, cutting a typical flow from 5 screens to 2.",
+      "Earned the Claude Certified Developer and Claude Certified Associate certifications.",
     ],
   },
   {
@@ -114,7 +115,7 @@ export default function AboutPage() {
               <div className="flex flex-wrap justify-center sm:justify-start gap-3 pt-1">
                 <a
                   href="#projects"
-                  className={`${glassCard} px-5 py-2.5 text-sm font-semibold text-foreground hover:bg-gray-400/30 hover:border-gray-300/40`}
+                  className={`${glassCard} px-5 py-2.5 text-sm font-semibold text-zinc-100 hover:bg-gray-400/30 hover:border-gray-300/40`}
                 >
                   View my work
                 </a>
@@ -352,6 +353,7 @@ export default function AboutPage() {
               >
                 Résumé
               </a>
+              <EmailButton className={`${glassCard} px-5 py-2.5 text-sm font-semibold text-zinc-200 hover:bg-gray-400/30 hover:border-gray-300/40`} />
             </div>
 
             <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 text-sm">

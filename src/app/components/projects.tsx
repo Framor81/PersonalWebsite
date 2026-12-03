@@ -75,10 +75,52 @@ const featured: FeaturedProject[] = [
     imageSrc: "/publications/2023Poster.jpg",
     imageAlt: "ARCS Lab research poster on Unreal Engine 5 robot simulation",
   },
+  {
+    title: "Strum Coach",
+    tagline: "A guitar practice app that listens to you play.",
+    description:
+      "A browser app I built to practice guitar. It grades your strumming against the beat through the mic and tells you whether you played the right chord. All of the signal processing is written from scratch and runs locally, so nothing is uploaded.",
+    proofPoints: [
+      "Grades each strum as on time, early, late, missed, or extra, with a replayable timing chart",
+      "Recognizes chords by fitting each string's harmonics to the sound, across a 58-chord library",
+      "Measures audio latency from the metronome clicks on every take instead of trusting the browser",
+      "About 9,000 lines of TypeScript with 137 tests on synthesized audio",
+    ],
+    tags: ["TypeScript", "Web Audio", "Signal Processing", "MediaPipe"],
+    linkLabel: "Try it live",
+    href: "/strum",
+    imageSrc: "/projects/strum-coach.png",
+    imageAlt: "Strum Coach strumming practice screen with the arrow guide",
+  },
 ];
 
 // Compact cards for other valid projects. Add new entries here as they mature.
 const moreProjects: MoreProject[] = [
+  {
+    title: "BoxSim",
+    description:
+      "Draw paths along the ground in Unreal Engine 5, to scale and placed exactly, so a simulated robot can learn to follow them.",
+    tags: ["Unreal Engine 5", "UnrealCV", "Python"],
+    href: "https://github.com/Framor81/BoxSim",
+    linkLabel: "GitHub",
+    inProgress: true,
+  },
+  {
+    title: "OpenArena",
+    description:
+      "Contributor to a free browser platform for 2 to 4 player Commander card games, built on the XMage rules engine.",
+    tags: ["React", "TypeScript", "Java"],
+    href: "https://openarena-jack.duckdns.org/",
+    linkLabel: "Playtest",
+  },
+  {
+    title: "UnrealCV contribution",
+    description:
+      "Merged open-source pull request adding C++ editor commands to list and set an object's materials, built for my lab's sim-to-real work.",
+    tags: ["C++", "Open Source", "Unreal Engine"],
+    href: "https://github.com/unrealcv/unrealcv/pull/328",
+    linkLabel: "Pull request",
+  },
   {
     title: "3DMuseum",
     description:

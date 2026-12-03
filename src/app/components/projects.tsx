@@ -17,10 +17,9 @@ type FeaturedProject = {
 type MoreProject = {
   title: string;
   description: string;
-  tags: string[];
-  href?: string;
-  linkLabel?: string;
-  inProgress?: boolean;
+  meta: string;
+  href: string;
+  imageSrc: string;
 };
 
 const featured: FeaturedProject[] = [
@@ -97,38 +96,32 @@ const featured: FeaturedProject[] = [
 // Compact cards for other valid projects. Add new entries here as they mature.
 const moreProjects: MoreProject[] = [
   {
-    title: "BoxSim",
-    description:
-      "Draw paths along the ground in Unreal Engine 5, to scale and placed exactly, so a simulated robot can learn to follow them.",
-    tags: ["Unreal Engine 5", "UnrealCV", "Python"],
-    href: "https://github.com/Framor81/BoxSim",
-    linkLabel: "GitHub",
-    inProgress: true,
-  },
-  {
     title: "OpenArena",
-    description:
-      "Contributor to a free browser platform for 2 to 4 player Commander card games, built on the XMage rules engine.",
-    tags: ["React", "TypeScript", "Java"],
+    description: "Free browser platform for 2 to 4 player Commander card games.",
+    meta: "Contributor",
     href: "https://openarena-jack.duckdns.org/",
-    linkLabel: "Playtest",
+    imageSrc: "/projects/openarena.jpg",
   },
   {
-    title: "UnrealCV contribution",
-    description:
-      "Merged open-source pull request adding C++ editor commands to list and set an object's materials, built for my lab's sim-to-real work.",
-    tags: ["C++", "Open Source", "Unreal Engine"],
+    title: "3D Museum",
+    description: "A personal museum of saved artwork you can walk through in 3D.",
+    meta: "In progress",
+    href: "https://museum.franciscomoralespuente.com/",
+    imageSrc: "/projects/3dmuseum.jpg",
+  },
+  {
+    title: "UnrealCV",
+    description: "Merged C++ commands for changing object materials in Unreal Engine scenes.",
+    meta: "Open source",
     href: "https://github.com/unrealcv/unrealcv/pull/328",
-    linkLabel: "Pull request",
+    imageSrc: "/projects/unrealcv.jpg",
   },
   {
-    title: "3DMuseum",
-    description:
-      "An interactive 3D museum experience I'm building to explore spatial interfaces on the web.",
-    tags: ["3D", "WebGL", "Interaction"],
-    href: "/projects/3dmuseum",
-    linkLabel: "Preview",
-    inProgress: true,
+    title: "BoxSim",
+    description: "Draw to-scale paths in Unreal Engine 5 for a simulated robot to follow.",
+    meta: "In progress",
+    href: "https://github.com/Framor81/BoxSim",
+    imageSrc: "/projects/boxsim.jpg",
   },
 ];
 
@@ -214,37 +207,43 @@ export default function Projects() {
       </div>
 
       {/* More projects */}
-      {moreProjects.length > 0 && (
-        <div className="space-y-4 pt-2">
-          <h3 className="text-lg font-semibold text-zinc-200">More projects</h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {moreProjects.map((project) => (
-              <div
-                key={project.title}
-                className={`${cardBase} p-5 space-y-3 hover:bg-gray-400/25 hover:border-gray-300/30`}
-              >
-                <div className="flex items-center gap-2">
-                  <h4 className="text-lg font-semibold text-foreground">{project.title}</h4>
-                  {project.inProgress && (
-                    <span className="text-[10px] uppercase tracking-wide rounded-full border border-amber-400/30 text-amber-300/90 px-2 py-0.5">
-                      In progress
-                    </span>
-                  )}
-                </div>
-                <p className="text-sm text-zinc-300 leading-snug">{project.description}</p>
-                <div className="flex flex-wrap gap-2">
-                  {project.tags.map((tag) => (
-                    <Tag key={tag}>{tag}</Tag>
-                  ))}
-                </div>
-                {project.href && (
-                  <ProjectLink href={project.href} label={project.linkLabel ?? "Learn more"} />
-                )}
+      <div className="pt-6">
+        <h3 className="!text-zinc-400 text-sm font-medium uppercase tracking-[0.14em] mb-4">More projects</h3>
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-7">
+          {moreProjects.map((project) => (
+            <a
+              key={project.title}
+              href={project.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group block focus:outline-none"
+            >
+              <div className="relative aspect-[16/10] overflow-hidden rounded-lg border border-white/10 bg-zinc-900">
+                <Image
+                  src={project.imageSrc}
+                  alt={`${project.title} preview`}
+                  fill
+                  sizes="(max-width: 1024px) 50vw, 25vw"
+                  className="object-cover transition-transform duration-300 ease-out motion-safe:group-hover:scale-[1.03]"
+                />
               </div>
-            ))}
-          </div>
+              <div className="mt-2.5 flex flex-wrap items-baseline justify-between gap-x-3">
+                <h4 className="text-[15px] font-semibold text-zinc-100 group-hover:text-white group-focus-visible:underline">
+                  {project.title}
+                  <span
+                    aria-hidden="true"
+                    className="inline-block ml-1.5 text-zinc-500 transition-transform duration-200 ease-out motion-safe:group-hover:translate-x-0.5 group-hover:text-[#ff753e]"
+                  >
+                    ↗
+                  </span>
+                </h4>
+                <span className="text-xs text-zinc-500 shrink-0">{project.meta}</span>
+              </div>
+              <p className="mt-1 text-sm text-zinc-400 leading-snug">{project.description}</p>
+            </a>
+          ))}
         </div>
-      )}
+      </div>
     </div>
   );
 }

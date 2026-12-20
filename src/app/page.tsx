@@ -13,10 +13,10 @@ const glassCard =
 
 const atAGlance = [
   { label: "Now", value: "AI Native Software Engineer at Accenture" },
-  { label: "Education", value: "B.A. in Computer Science & Mathematics, Pomona College '26" },
+  { label: "Education", value: "B.A. in Computer Science & Mathematics, Pomona College '26, Magna Cum Laude" },
   { label: "Research", value: "Assistive technology, robotics, and human-computer interaction" },
   { label: "Recognition", value: "3rd Place, ACM Student Research Competition at Tapia 2025" },
-  { label: "Founder", value: "Cofounder of P-ickup" },
+  { label: "Founder", value: "Cofounded P-ickup, sold to Pomona's student government for $10,000" },
 ];
 
 const experience = [
@@ -25,9 +25,23 @@ const experience = [
     role: "AI Native Software Engineer",
     meta: "August 2026 to Present · Austin, TX",
     bullets: [
-      "Build agent harnesses in Python and TypeScript that connect Claude models to tools, context, and external systems through Model Context Protocol (MCP).",
-      "Co-built a prototype e-commerce extension where an orchestrator agent routed a shopper's tasks to specialized subagents, cutting a typical flow from 5 screens to 2.",
+      "Build Python and TypeScript agents with the Claude API and SDK, connected to enterprise data and tools through the Model Context Protocol (MCP).",
+      "Build voice agents for customer support and help develop evaluations and defenses against prompt injection.",
+      "Co-built a multi-agent shopping prototype that cut a typical flow from five screens to two by routing requests to specialized subagents.",
+      "Conduct technical discovery with senior managers to identify Jira automation opportunities, scope deliverables, and develop statements of work and prototypes.",
+      "Build Claude Skills that map user flows in Mermaid before implementation and apply my design guidelines when turning prototypes into interfaces.",
       "Earned the Claude Certified Developer and Claude Certified Associate certifications.",
+    ],
+  },
+  {
+    company: "P-ickup Rideshare Matching",
+    role: "Cofounder and Lead Engineer",
+    meta: "January 2025 to August 2026 · Claremont, CA",
+    bullets: [
+      "Cofounded an airport rideshare platform used by 900+ Pomona students. Built a multi-pass Python algorithm that made 1,600+ successful matches at an 88% match rate across time, terminal, and baggage constraints.",
+      "Secured a $10,000 contract through a unanimous student government vote by presenting adoption data, comparative user research, and two pricing proposals.",
+      "Met weekly with Pomona's Director of Operations to prioritize features. Built voucher assignment and a rematching tool that helped about 37 students find rides after flight delays.",
+      "Debugged production issues on call and previewed each matching run before release so staff could see why individual riders were unmatched.",
     ],
   },
   {
@@ -71,6 +85,9 @@ const experience = [
 ];
 
 const additionalHonors = [
+  "Magna Cum Laude, Pomona College",
+  "Distinction in the Mathematics Senior Exercise",
+  "Claude Certified Developer and Claude Certified Associate",
   "Pomona College Scholar, three semesters",
   "QuestBridge Match Scholar",
   "Dell Scholar",
@@ -108,9 +125,11 @@ export default function AboutPage() {
                 </p>
               </div>
               <p className="text-base sm:text-lg text-zinc-300 leading-8 max-w-2xl mx-auto sm:mx-0">
-                I&apos;m an AI Native Software Engineer at Accenture and a recent Pomona College
-                graduate in Computer Science and Mathematics. My work spans full-stack development,
-                applied AI, robotics, and human-centered technology.
+                I&apos;m an AI Native Software Engineer at Accenture, where I build agents with the
+                Claude API and MCP, and a recent Pomona College graduate in Computer Science and
+                Mathematics. Before that I cofounded P-ickup, a ride-matching platform 900+ students
+                used. My work spans applied AI, full-stack development, robotics, and
+                human-centered technology.
               </p>
               <div className="flex flex-wrap justify-center sm:justify-start gap-3 pt-1">
                 <a
@@ -257,7 +276,7 @@ export default function AboutPage() {
             <div className={`${glassCard} p-5`}>
               <h3 className="text-xl font-semibold text-foreground">Pomona College, Claremont, CA</h3>
               <p className="text-zinc-300 mt-1">
-                B.A. in Computer Science &amp; Mathematics, 2026
+                B.A. in Computer Science &amp; Mathematics, 2026, Magna Cum Laude
                 <br />
                 GPA: 3.99 / 4.00
               </p>
@@ -359,7 +378,7 @@ export default function AboutPage() {
             <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 text-sm">
               <div className={`${glassCard} p-4`}>
                 <dt className="text-[#ff753e] font-semibold mb-1">Current status</dt>
-                <dd className="text-zinc-300">Working at Accenture as an AI Native Software Engineer in Austin, Texas.</dd>
+                <dd className="text-zinc-300">Building Claude agents at Accenture as an AI Native Software Engineer in Austin, Texas.</dd>
               </div>
               <div className={`${glassCard} p-4`}>
                 <dt className="text-[#ff753e] font-semibold mb-1">My favorite kind of problem</dt>

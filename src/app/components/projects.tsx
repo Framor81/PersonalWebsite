@@ -45,12 +45,13 @@ const featured: FeaturedProject[] = [
     title: "P-ickup",
     tagline: "Campus-scale ride matching for the trips students actually take.",
     description:
-      "I co-built a rideshare coordination platform for Pomona students traveling to and from regional airports. Its matching system balances overlapping travel windows, airport and terminal constraints, group size, and luggage capacity.",
+      "I cofounded and led engineering on a rideshare coordination platform for Pomona students traveling to and from regional airports. Its matching system balances overlapping travel windows, airport and terminal constraints, group size, and luggage capacity.",
     proofPoints: [
       "Reached 900+ unique student users traveling to and from regional airports",
       "Built a Python matching engine that turns time windows, destinations, terminals, group size, and baggage limits into automated ride assignments",
       "Built operations tooling in Next.js, React, and TypeScript with role-based access and explainable failure handling",
       "Generated 1,600+ matches at roughly an 88% match rate, processing 500+ submissions in a single Spring Break cycle",
+      "Sold it to Pomona's student government for a $10,000 contract in a unanimous vote",
     ],
     tags: ["TypeScript", "Python", "Next.js", "Supabase", "Optimization"],
     linkLabel: "See how matching works",
@@ -97,6 +98,13 @@ const featured: FeaturedProject[] = [
 
 // Compact cards for other valid projects. Add new entries here as they mature.
 const moreProjects: MoreProject[] = [
+  {
+    title: "Cenzis",
+    description: "Feedback widget that sorts reports from a note and screenshot, about 7x faster than Claude Haiku 5.5 at similar accuracy.",
+    meta: "Live demo",
+    href: "https://cenzis-jev-demo.vercel.app",
+    imageSrc: "/projects/cenzis.jpg",
+  },
   {
     title: "OpenArena",
     description: "Free browser platform for 2 to 4 player Commander card games.",

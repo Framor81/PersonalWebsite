@@ -9,7 +9,11 @@ const timeline: TimelineEntry[] = [
     items: [
       {
         title: "Started my next chapter at Accenture",
-        body: "Joined Accenture as an AI Native Software Engineer after graduating from Pomona. I now bring together software engineering, AI, data, and product thinking to solve real-world problems.",
+        body: "Joined Accenture as an AI Native Software Engineer after graduating from Pomona. I build agents with the Claude API and MCP, and I earned two Claude certifications along the way.",
+      },
+      {
+        title: "Sold P-ickup to student government",
+        body: "Pitched Pomona's student government with real usage data, a user study against the previous systems, and two payment plans. They approved a $10,000 contract in a unanimous vote, and we stayed on as support engineers after signing.",
       },
     ],
   },
@@ -25,8 +29,8 @@ const timeline: TimelineEntry[] = [
         body: "During my second Accenture internship, designed monitoring dashboards and architecture using Grafana, Prometheus, Loki, and InfluxDB.",
       },
       {
-        title: "Helped campus travel work better",
-        body: "Co-developed P-ickup's matching platform for coordinating student airport rides at scale.",
+        title: "Cofounded P-ickup",
+        body: "Cofounded and led engineering on P-ickup, a ride-matching platform for student airport trips that grew to 900+ users and 1,600+ matches.",
       },
     ],
   },
